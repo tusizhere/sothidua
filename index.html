@@ -72,15 +72,10 @@ h1{display:inline-block;font-family:Anton,sans-serif;font-weight:400;text-transf
   <iframe id="khung" title="Sổ thi đua" allow="clipboard-write"></iframe>
 </div>
 
-<!-- HƯỚNG DẪN IPHONE -->
+<!-- HƯỚNG DẪN CÀI -->
 <div class="modal hide" id="ios"><div class="box">
-  <b style="font-size:18px">📲 Cài app trên iPhone</b>
-  <ol>
-    <li>Mở trang này bằng <b>Safari</b> (không phải Zalo/Chrome)</li>
-    <li>Bấm nút <b>Chia sẻ</b> <span style="font-size:18px">⬆️</span> ở thanh dưới</li>
-    <li>Kéo xuống, chọn <b>"Thêm vào MH chính"</b></li>
-    <li>Bấm <b>Thêm</b> ✅</li>
-  </ol>
+  <b style="font-size:18px" id="hdTieuDe">📲 Cài app</b>
+  <div id="hdNoiDung"></div>
   <button class="btn" id="dongIos">Hiểu rồi</button>
 </div></div>
 
@@ -134,13 +129,26 @@ window.addEventListener('online', function () { $('offline').classList.add('hide
 
 // cài app
 var hoiCai = null;
-var laIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var ua = navigator.userAgent;
+var laIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var trongApp = /zalo|fban|fbav|fb_iab|messenger|instagram|line\/|tiktok|musical_ly/i.test(ua) || (laIOS && !/safari/i.test(ua));
 var daCai = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); hoiCai = e; if (!daCai) $('btnCai').classList.remove('hide'); });
-if (laIOS && !daCai) $('btnCai').classList.remove('hide');
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); hoiCai = e; });
+window.addEventListener('appinstalled', function () { $('btnCai').classList.add('hide'); });
+if (!daCai) $('btnCai').classList.remove('hide');
+var HD = {
+  trongApp: ['🚫 Đang mở trong Zalo / Messenger', '<p>Trình duyệt trong app chat <b>không cài app được</b>. Làm vầy nè:</p><ol><li>Bấm nút <b>⋯</b> (góc trên bên phải)</li><li>Chọn <b>"Mở bằng trình duyệt"</b> ' + (laIOS ? '(chọn <b>Safari</b>)' : '(chọn <b>Chrome</b>)') + '</li><li>Bấm lại nút <b>📲 Cài app</b></li></ol>'],
+  ios: ['📲 Cài app trên iPhone', '<ol><li>Mở trang này bằng <b>Safari</b></li><li>Bấm nút <b>Chia sẻ</b> <span style="font-size:18px">⬆️</span> ở thanh dưới</li><li>Kéo xuống, chọn <b>"Thêm vào MH chính"</b></li><li>Bấm <b>Thêm</b> ✅</li></ol>'],
+  android: ['📲 Cài app trên Android', '<ol><li>Mở trang này bằng <b>Chrome</b></li><li>Bấm nút <b>⋮</b> (góc trên bên phải)</li><li>Chọn <b>"Cài đặt ứng dụng"</b> hoặc <b>"Thêm vào màn hình chính"</b></li><li>Bấm <b>Cài đặt</b> ✅</li></ol><p style="font-size:13px">Nếu đã cài rồi thì tìm icon <b>Sổ thi đua</b> ngoài màn hình nha.</p>']
+};
+function huongDan(k) { $('hdTieuDe').textContent = HD[k][0]; $('hdNoiDung').innerHTML = HD[k][1]; $('ios').classList.remove('hide'); }
 $('btnCai').onclick = function () {
-  if (hoiCai) { hoiCai.prompt(); hoiCai.userChoice.then(function () { hoiCai = null; $('btnCai').classList.add('hide'); }); }
-  else if (laIOS) $('ios').classList.remove('hide');
+  if (hoiCai) {
+    var e = hoiCai; hoiCai = null;
+    e.prompt().catch(function () { huongDan('android'); });
+    return;
+  }
+  huongDan(trongApp ? 'trongApp' : laIOS ? 'ios' : 'android');
 };
 $('dongIos').onclick = function () { $('ios').classList.add('hide'); };
 
