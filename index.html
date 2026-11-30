@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ thi đua · THPT Bảo Lộc</title>
+<meta name="theme-color" content="#522D7A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sổ thi đua">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--cream:#FFF9E6;--yel:#FFD93D;--pink:#F9B6DE;--sky:#5CD2FF;--org:#FF9A5A;--mint:#9FF0C8;--navy:#522D7A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);background-color:#DCBBFF;
+  background-image:linear-gradient(90deg,rgba(110,60,170,.55) 50%,transparent 50%),linear-gradient(rgba(110,60,170,.55) 50%,transparent 50%);
+  background-size:150px 150px}
+.hide{display:none!important}
+.top{background:var(--navy);color:#fff;font-weight:700;letter-spacing:1px;font-size:14px;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top button{background:var(--yel);border:2px solid var(--ink);border-radius:8px;font:inherit;font-size:13px;padding:5px 10px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+h1{display:inline-block;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 6px;
+  background:var(--yel);border:3px solid var(--ink);border-radius:6px;padding:6px 20px;box-shadow:5px 5px 0 var(--ink)}
+.sub{display:inline-block;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 10px;font-weight:700;margin:10px 0 18px}
+.vai{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:16px;padding:16px;cursor:pointer;
+  border:3px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);font:inherit;color:var(--ink)}
+.vai:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.vai .e{font-size:34px;line-height:1}
+.vai b{display:block;font-size:19px;font-weight:800;text-transform:uppercase}
+.vai span{font-size:13px;font-weight:500}
+.cai{width:100%;background:var(--cream);border:3px dashed var(--ink);border-radius:8px;padding:12px;font:inherit;font-weight:800;cursor:pointer;margin-top:4px}
+.note{font-size:12px;font-weight:500;text-align:center;margin-top:14px;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:6px}
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:#DCBBFF}
+#view .top{flex-shrink:0}
+#khung{flex:1;width:100%;border:0;background:transparent}
+.loading{position:absolute;left:0;right:0;top:45%;text-align:center;font-weight:800;pointer-events:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+.modal .box{background:var(--cream);border:3px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:18px;max-width:460px;width:100%;margin-bottom:env(safe-area-inset-bottom)}
+.modal ol{padding-left:20px;line-height:1.7;margin:8px 0 14px}
+.btn{width:100%;background:var(--yel);border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);font:inherit;font-weight:800;padding:12px;cursor:pointer;text-transform:uppercase}
+#offline{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(220,187,255,.92)}
+#offline .box{background:var(--cream);border:3px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:22px;text-align:center;max-width:360px}
+#offline .e{font-size:48px}
+</style>
+</head>
+<body>
+
+<!-- MÀN HÌNH CHỌN VAI -->
+<div id="home">
+  <div class="top"><span>TRƯỜNG THPT BẢO LỘC</span></div>
+  <div class="wrap">
+    <h1>Sổ thi đua 💜</h1><br>
+    <div class="sub">Bạn là ai nè?</div>
+    <button class="vai" style="background:var(--sky)" data-vai=""><span class="e">🧑‍🎓</span><span><b>Tổ trưởng</b><span>Nhập phát biểu, khen, lỗi cho tổ mình</span></span></button>
+    <button class="vai" style="background:var(--pink)" data-vai="gv"><span class="e">👩‍🏫</span><span><b>Giáo viên chủ nhiệm</b><span>Duyệt bài, nhập điểm, xếp tổ, xem tuần</span></span></button>
+    <button class="vai" style="background:var(--mint)" data-vai="hs"><span class="e">🔎</span><span><b>Học sinh · Phụ huynh</b><span>Tra điểm thi đua bằng mã tra cứu</span></span></button>
+    <button class="cai hide" id="btnCai">📲 Cài app vào điện thoại</button>
+    <div class="note">Mở lần sau app tự nhớ vai của bạn. Đổi vai thì bấm nút ⇄ góc trên.</div>
+  </div>
+</div>
+
+<!-- MÀN HÌNH WEB -->
+<div id="view" class="hide">
+  <div class="top"><span id="tenVai">SỔ THI ĐUA</span><span><button id="btnTai" title="Tải lại">↻</button> <button id="btnDoi">⇄ Đổi vai</button></span></div>
+  <div class="loading" id="loading">Đang mở sổ… ⏳</div>
+  <iframe id="khung" title="Sổ thi đua" allow="clipboard-write"></iframe>
+</div>
+
+<!-- HƯỚNG DẪN IPHONE -->
+<div class="modal hide" id="ios"><div class="box">
+  <b style="font-size:18px">📲 Cài app trên iPhone</b>
+  <ol>
+    <li>Mở trang này bằng <b>Safari</b> (không phải Zalo/Chrome)</li>
+    <li>Bấm nút <b>Chia sẻ</b> <span style="font-size:18px">⬆️</span> ở thanh dưới</li>
+    <li>Kéo xuống, chọn <b>"Thêm vào MH chính"</b></li>
+    <li>Bấm <b>Thêm</b> ✅</li>
+  </ol>
+  <button class="btn" id="dongIos">Hiểu rồi</button>
+</div></div>
+
+<!-- MẤT MẠNG -->
+<div id="offline" class="hide"><div class="box">
+  <div class="e">📶</div>
+  <b style="font-size:20px">Mất mạng rồi!</b>
+  <p>Bật 4G hoặc wifi rồi bấm thử lại nha.</p>
+  <button class="btn" id="thuLai">Thử lại</button>
+</div></div>
+
+<script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbx8-RLU2FxNl1q1SPh8_ozQTC3DCMX9NdOJi_cgQwMV7e-87Fj5MuWEgTQNXFGIJrcC/exec';
+var TEN = {'': 'TỔ TRƯỞNG', gv: 'GIÁO VIÊN CHỦ NHIỆM', hs: 'TRA CỨU ĐIỂM'};
+function $(id) { return document.getElementById(id); }
+function nho(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+function moVai(vai) {
+  if (!navigator.onLine) { $('offline').classList.remove('hide'); return; }
+  nho('vai', vai);
+  $('tenVai').textContent = TEN[vai] || 'SỔ THI ĐUA';
+  $('home').classList.add('hide'); $('view').classList.remove('hide');
+  $('loading').classList.remove('hide');
+  $('khung').src = EXEC + (vai ? '?vai=' + vai : '');
+  if (location.hash !== '#' + (vai || 'tt')) history.replaceState(null, '', '#' + (vai || 'tt'));
+}
+function veHome() {
+  nho('vai', null);
+  $('khung').src = 'about:blank';
+  $('view').classList.add('hide'); $('home').classList.remove('hide');
+  history.replaceState(null, '', location.pathname);
+}
+document.querySelectorAll('.vai').forEach(function (b) { b.onclick = function () { moVai(b.dataset.vai); }; });
+$('btnDoi').onclick = veHome;
+$('btnTai').onclick = function () { $('loading').classList.remove('hide'); $('khung').src = $('khung').src; };
+$('khung').onload = function () { $('loading').classList.add('hide'); };
+
+// mở lại vai lần trước (hoặc theo #gv / #hs / #tt trong link)
+var h = location.hash.replace('#', '');
+var vaiDau = h === 'gv' || h === 'hs' ? h : h === 'tt' ? '' : nho('vai');
+if (vaiDau !== null && vaiDau !== undefined) moVai(vaiDau);
+
+// mạng
+$('thuLai').onclick = function () {
+  if (!navigator.onLine) return;
+  $('offline').classList.add('hide');
+  var v = nho('vai'); if (v !== null) moVai(v);
+};
+window.addEventListener('offline', function () { $('offline').classList.remove('hide'); });
+window.addEventListener('online', function () { $('offline').classList.add('hide'); });
+
+// cài app
+var hoiCai = null;
+var laIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var daCai = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); hoiCai = e; if (!daCai) $('btnCai').classList.remove('hide'); });
+if (laIOS && !daCai) $('btnCai').classList.remove('hide');
+$('btnCai').onclick = function () {
+  if (hoiCai) { hoiCai.prompt(); hoiCai.userChoice.then(function () { hoiCai = null; $('btnCai').classList.add('hide'); }); }
+  else if (laIOS) $('ios').classList.remove('hide');
+};
+$('dongIos').onclick = function () { $('ios').classList.add('hide'); };
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
