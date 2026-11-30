@@ -1,5 +1,5 @@
 // Lưu sẵn vỏ app để mở nhanh; dữ liệu sổ vẫn lấy online từ Apps Script.
-var BAN = 'sothidua-v5';
+var BAN = 'sothidua-v6';
 var VO = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png'];
 
 self.addEventListener('install', function (e) {
