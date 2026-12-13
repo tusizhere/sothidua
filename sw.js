@@ -1,6 +1,6 @@
 // Lưu sẵn vỏ app để mở nhanh; dữ liệu sổ vẫn lấy online từ Apps Script.
-var BAN = 'sothidua-v6';
-var VO = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png'];
+var BAN = 'sothidua-v9';
+var VO = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png', 'gau/bear-trophy.webp', 'gau/bear-checklist.webp', 'gau/bear-teaching.webp', 'gau/bear-backpack.webp', 'gau/bear-reading.webp', 'gau/bear-stressed.webp', 'gau/avatar-round.webp', 'gau/bear-sitting.webp', 'gau/bear-sleepy.webp', 'gau/bear-idea.webp', 'icons/maskable-512.png'].concat(['sparkle','star','heart','bub-yellow','paw','paw-spark','bub-q','loading'].map(function (n) { return 'gau/sticker/' + n + '.webp'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(BAN).then(function (c) { return c.addAll(VO); }));

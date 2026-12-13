@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sổ thi đua · THPT Bảo Lộc</title>
-<meta name="theme-color" content="#522D7A">
+<meta name="theme-color" content="#3E175E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -12,63 +12,97 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sổ thi đua">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--cream:#FFF9E6;--yel:#FFD93D;--pink:#F9B6DE;--sky:#5CD2FF;--org:#FF9A5A;--mint:#9FF0C8;--navy:#522D7A}
+/* Giao diện Gấu Nâu. Hình gấu ở thư mục gau/ */
+:root{--ol:#32183F;--ink:#32183F;--side:#3E175E;--vi:#7540A8;--lav:#B88BE3;--cream:#FFF7E4;--gold:#FFD64D;--yel:#FFD64D;--pink:#F3A5D0;--sky:#55C9EA;--mint:#A8EBC9;--navy:#3E175E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);background-color:#DCBBFF;
-  background-image:linear-gradient(90deg,rgba(110,60,170,.55) 50%,transparent 50%),linear-gradient(rgba(110,60,170,.55) 50%,transparent 50%);
-  background-size:150px 150px}
+body{font-family:'Lexend',system-ui,sans-serif;color:var(--ol);background-color:#CDB2EC;
+  background-image:linear-gradient(90deg,rgba(117,64,168,.32) 50%,transparent 50%),linear-gradient(rgba(117,64,168,.32) 50%,transparent 50%);
+  background-size:56px 56px}
 .hide{display:none!important}
-.top{background:var(--navy);color:#fff;font-weight:700;letter-spacing:1px;font-size:14px;
-  padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top button{background:var(--yel);border:2px solid var(--ink);border-radius:8px;font:inherit;font-size:13px;padding:5px 10px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
-.wrap{max-width:520px;margin:0 auto;padding:22px 16px 40px}
-h1{display:inline-block;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 6px;
-  background:var(--yel);border:3px solid var(--ink);border-radius:6px;padding:6px 20px;box-shadow:5px 5px 0 var(--ink)}
-.sub{display:inline-block;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 10px;font-weight:700;margin:10px 0 18px}
-.vai{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:16px;padding:16px;cursor:pointer;
-  border:3px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);font:inherit;color:var(--ink)}
-.vai:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
-.vai .e{font-size:34px;line-height:1}
-.vai b{display:block;font-size:19px;font-weight:800;text-transform:uppercase}
-.vai span{font-size:13px;font-weight:500}
-.cai{width:100%;background:var(--cream);border:3px dashed var(--ink);border-radius:8px;padding:12px;font:inherit;font-weight:800;cursor:pointer;margin-top:4px}
-.note{font-size:12px;font-weight:500;text-align:center;margin-top:14px;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:6px}
-#view{position:fixed;inset:0;display:flex;flex-direction:column;background:#DCBBFF}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--side);color:var(--cream);font:800 17px/1 'Baloo 2',sans-serif;letter-spacing:.4px;
+  padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;border-bottom:3px solid var(--ol);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top .ten{display:flex;align-items:center;gap:10px;min-width:0}
+.top .ten img{width:40px;height:40px;flex:none;border-radius:50%}
+.top button{background:var(--gold);color:var(--ol);border:2.5px solid var(--ol);border-radius:12px;font:800 14px 'Baloo 2',sans-serif;min-height:38px;padding:4px 12px;box-shadow:0 3px 0 var(--ol);cursor:pointer}
+.top button:active{transform:translateY(3px);box-shadow:none}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.hero{position:relative;background:var(--lav);border:3px solid var(--ol);border-radius:20px;box-shadow:0 5px 0 var(--ol);padding:16px 130px 16px 16px;margin-bottom:18px;min-height:150px;overflow:hidden}
+.hero img{position:absolute;right:-4px;bottom:-6px;width:140px}
+h1{font:800 32px/1.05 'Baloo 2',sans-serif;margin:0 0 8px;color:var(--ol)}
+.sub{display:inline-block;background:var(--cream);border:2.5px solid var(--ol);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.vai{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:14px;padding:10px 14px 10px 10px;cursor:pointer;min-height:96px;
+  border:3px solid var(--ol);border-radius:18px;box-shadow:0 5px 0 var(--ol);font:inherit;color:var(--ol)}
+.vai:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ol)}
+.vai img{width:80px;height:80px;object-fit:contain;flex:none}
+.vai b{display:block;font:800 21px/1.1 'Baloo 2',sans-serif}
+.vai span{font-size:13.5px;font-weight:500}
+.cai{width:100%;min-height:52px;background:var(--cream);color:var(--ol);border:3px dashed var(--ol);border-radius:16px;padding:12px;font:800 17px 'Baloo 2',sans-serif;cursor:pointer;margin-top:4px}
+.note{font-size:12.5px;font-weight:500;text-align:center;margin-top:14px;background:var(--cream);border:2.5px solid var(--ol);border-radius:14px;padding:8px}
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:#CDB2EC}
 #view .top{flex-shrink:0}
 #khung{flex:1;width:100%;border:0;background:transparent}
-.loading{position:absolute;left:0;right:0;top:45%;text-align:center;font-weight:800;pointer-events:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
-.modal .box{background:var(--cream);border:3px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:18px;max-width:460px;width:100%;margin-bottom:env(safe-area-inset-bottom)}
+.loading{position:absolute;left:0;right:0;top:38%;text-align:center;font:800 18px 'Baloo 2',sans-serif;pointer-events:none}
+.loading img{display:block;width:120px;margin:0 auto 6px;animation:nhun 1.2s ease-in-out infinite}
+@keyframes nhun{50%{transform:translateY(-8px)}}
+.modal{position:fixed;inset:0;background:rgba(50,24,63,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+.modal .box{background:var(--cream);border:3px solid var(--ol);border-radius:20px;box-shadow:0 5px 0 var(--ol);padding:18px;max-width:460px;width:100%;margin-bottom:env(safe-area-inset-bottom)}
+.modal .box>b{font-family:'Baloo 2',sans-serif}
 .modal ol{padding-left:20px;line-height:1.7;margin:8px 0 14px}
-.btn{width:100%;background:var(--yel);border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);font:inherit;font-weight:800;padding:12px;cursor:pointer;text-transform:uppercase}
-#offline{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(220,187,255,.92)}
-#offline .box{background:var(--cream);border:3px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:22px;text-align:center;max-width:360px}
-#offline .e{font-size:48px}
+.btn{width:100%;min-height:52px;background:var(--gold);color:var(--ol);border:3px solid var(--ol);border-radius:16px;box-shadow:0 4px 0 var(--ol);font:800 18px 'Baloo 2',sans-serif;padding:10px;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+#offline{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(205,178,236,.94)}
+#offline .box{background:var(--cream);border:3px solid var(--ol);border-radius:20px;box-shadow:0 5px 0 var(--ol);padding:22px;text-align:center;max-width:360px}
+#offline img{width:120px}
+#offline b{font-family:'Baloo 2',sans-serif}
+.deco{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 2px 0 rgba(50,24,63,.18))}
+.wig{animation:wig 2.6s ease-in-out infinite}.flo{animation:nhun 3s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.vai{position:relative}
+.vai .deco{width:28px;right:10px;top:-12px}
+.hero img.deco{width:auto;bottom:auto}
+.chan{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:12px}
+.chan img{height:auto;filter:drop-shadow(0 2px 0 rgba(50,24,63,.2))}
+/* cửa bí mật: gấu ngủ (admin, bấm 3 lần) và ngôi sao cuối trang (BGH, bấm 2 lần) */
+.bimat{background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;line-height:0}
+.bimat img{display:block;pointer-events:none}
+.top .bimat,.top .bimat:active{background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0;transform:none}
+#gauNgu{position:relative;width:46px;height:46px;flex:none}
+#gauNgu img{width:46px;height:46px;object-fit:contain}
+#gauNgu .zz{position:absolute;right:-2px;top:-6px;font:800 12px 'Baloo 2',sans-serif;color:var(--gold);line-height:1;animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+#gauNgu.thuc .zz{display:none}
+#gauNgu.thuc img{animation:bat .5s ease-out}
+#saoCuoi img{width:34px}
+#saoCuoi.sang img{animation:bat .5s ease-out;filter:drop-shadow(0 0 8px var(--gold))}
+@keyframes bat{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-10deg)}100%{transform:scale(1)}}
+.nhun{animation:nhun .25s ease-in-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <!-- MÀN HÌNH CHỌN VAI -->
 <div id="home">
-  <div class="top"><span>TRƯỜNG THPT BẢO LỘC</span></div>
+  <div class="top"><span class="ten"><img src="gau/avatar-round.webp" alt="">THPT BẢO LỘC</span><button class="bimat" id="gauNgu" type="button" aria-label="Gấu đang ngủ"><img src="gau/bear-sleepy.webp" alt=""><span class="zz">z z</span></button></div>
   <div class="wrap">
-    <h1>Sổ thi đua 💜</h1><br>
-    <div class="sub">Bạn là ai nè?</div>
-    <button class="vai" style="background:var(--sky)" data-vai=""><span class="e">🧑‍🎓</span><span><b>Tổ trưởng</b><span>Nhập phát biểu, khen, lỗi cho tổ mình</span></span></button>
-    <button class="vai" style="background:var(--pink)" data-vai="gv"><span class="e">👩‍🏫</span><span><b>Giáo viên chủ nhiệm</b><span>Duyệt bài, nhập điểm, xếp tổ, xem tuần</span></span></button>
-    <button class="vai" style="background:var(--mint)" data-vai="hs"><span class="e">🔎</span><span><b>Học sinh · Phụ huynh</b><span>Tra điểm thi đua bằng mã tra cứu</span></span></button>
+    <div class="hero"><img class="deco flo" src="gau/sticker/sparkle.webp" alt="" style="right:138px;top:10px;width:26px"><img class="deco wig" src="gau/sticker/heart.webp" alt="" style="left:12px;bottom:10px;width:26px;right:auto;top:auto"><img class="deco flo" src="gau/sticker/star.webp" alt="" style="right:118px;bottom:16px;width:22px;top:auto;animation-delay:-1s"><h1>Sổ thi đua</h1><div class="sub">Bạn là ai nè?</div><img src="gau/bear-trophy.webp" alt=""></div>
+    <button class="vai" style="background:var(--sky)" data-vai=""><img src="gau/bear-checklist.webp" alt=""><span><b>Tổ trưởng</b><span>Nhập phát biểu, khen, lỗi cho tổ mình</span></span><img class="deco wig" src="gau/sticker/star.webp" alt=""></button>
+    <button class="vai" style="background:var(--pink)" data-vai="gv"><img src="gau/bear-teaching.webp" alt=""><span><b>Giáo viên chủ nhiệm</b><span>Duyệt bài, nhập điểm, xếp tổ, xem tuần</span></span><img class="deco wig" src="gau/sticker/heart.webp" alt="" style="animation-delay:-.8s"></button>
+    <button class="vai" style="background:var(--mint)" data-vai="hs"><img src="gau/bear-backpack.webp" alt=""><span><b>Học sinh · Phụ huynh</b><span>Tra điểm thi đua bằng mã tra cứu</span></span><img class="deco wig" src="gau/sticker/sparkle.webp" alt="" style="animation-delay:-1.6s"></button>
     <button class="cai hide" id="btnCai">📲 Cài app vào điện thoại</button>
     <div class="note">Mở lần sau app tự nhớ vai của bạn. Đổi vai thì bấm nút ⇄ góc trên.</div>
+    <div class="chan"><img src="gau/sticker/paw.webp" alt="" style="width:30px" aria-hidden="true"><img src="gau/bear-sitting.webp" alt="" style="width:86px"><img src="gau/sticker/bub-yellow.webp" alt="" style="width:46px;margin-bottom:60px"><img src="gau/sticker/paw-spark.webp" alt="" style="width:30px"><button class="bimat" id="saoCuoi" type="button" aria-label="Ngôi sao"><img src="gau/sticker/star.webp" alt=""></button></div>
   </div>
 </div>
 
 <!-- MÀN HÌNH WEB -->
 <div id="view" class="hide">
-  <div class="top"><span id="tenVai">SỔ THI ĐUA</span><span><button id="btnTai" title="Tải lại">↻</button> <button id="btnDoi">⇄ Đổi vai</button></span></div>
-  <div class="loading" id="loading">Đang mở sổ… ⏳</div>
+  <div class="top"><span class="ten"><img src="gau/avatar-round.webp" alt=""><span id="tenVai">SỔ THI ĐUA</span></span><span><button id="btnTai" title="Tải lại">↻</button> <button id="btnDoi">⇄ Đổi vai</button></span></div>
+  <div class="loading" id="loading"><img src="gau/bear-reading.webp" alt="">Gấu đang mở sổ…<img src="gau/sticker/loading.webp" alt="" style="width:40px;animation:none;margin-top:8px"></div>
   <iframe id="khung" title="Sổ thi đua" allow="clipboard-write"></iframe>
 </div>
 
@@ -81,26 +115,28 @@ h1{display:inline-block;font-family:Anton,sans-serif;font-weight:400;text-transf
 
 <!-- MẤT MẠNG -->
 <div id="offline" class="hide"><div class="box">
-  <div class="e">📶</div>
-  <b style="font-size:20px">Mất mạng rồi!</b>
+  <img src="gau/bear-stressed.webp" alt="">
+  <b style="font-size:20px"><img src="gau/sticker/bub-q.webp" alt="" style="width:28px;display:inline-block;vertical-align:-6px;margin-right:4px">Mất mạng rồi!</b>
   <p>Bật 4G hoặc wifi rồi bấm thử lại nha.</p>
   <button class="btn" id="thuLai">Thử lại</button>
 </div></div>
 
 <script>
 var EXEC = 'https://script.google.com/macros/s/AKfycbx8-RLU2FxNl1q1SPh8_ozQTC3DCMX9NdOJi_cgQwMV7e-87Fj5MuWEgTQNXFGIJrcC/exec';
-var TEN = {'': 'TỔ TRƯỞNG', gv: 'GIÁO VIÊN CHỦ NHIỆM', hs: 'TRA CỨU ĐIỂM'};
+var TEN = {'': 'TỔ TRƯỞNG', gv: 'GIÁO VIÊN CHỦ NHIỆM', hs: 'TRA CỨU ĐIỂM', bgh: 'BAN GIÁM HIỆU', admin: 'QUẢN TRỊ'};
+var AN = {bgh: 1, admin: 1}; // vai ẩn: không ghi nhớ, không hiện trên link
 function $(id) { return document.getElementById(id); }
 function nho(k, v) { k = 'sothidua.' + k; try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
 function moVai(vai) {
   if (!navigator.onLine) { $('offline').classList.remove('hide'); return; }
-  nho('vai', vai);
+  if (!AN[vai]) nho('vai', vai);
   $('tenVai').textContent = TEN[vai] || 'SỔ THI ĐUA';
   $('home').classList.add('hide'); $('view').classList.remove('hide');
   $('loading').classList.remove('hide');
   $('khung').src = EXEC + (vai ? '?vai=' + vai : '');
-  if (location.hash !== '#' + (vai || 'tt')) history.replaceState(null, '', '#' + (vai || 'tt'));
+  if (AN[vai]) history.replaceState(null, '', location.pathname);
+  else if (location.hash !== '#' + (vai || 'tt')) history.replaceState(null, '', '#' + (vai || 'tt'));
 }
 function veHome() {
   nho('vai', null);
@@ -110,19 +146,39 @@ function veHome() {
 }
 document.querySelectorAll('.vai').forEach(function (b) { b.onclick = function () { moVai(b.dataset.vai); }; });
 $('btnDoi').onclick = veHome;
+
+// cửa bí mật: đếm số lần bấm liên tiếp (cách nhau dưới 0,6 giây)
+function cuaBiMat(nut, soLan, moRa) {
+  var dem = 0, hen = null;
+  nut.addEventListener('click', function () {
+    dem++; clearTimeout(hen);
+    nut.classList.remove('nhun'); void nut.offsetWidth; nut.classList.add('nhun');
+    if (dem >= soLan) { dem = 0; moRa(); return; }
+    hen = setTimeout(function () { dem = 0; }, 600);
+  });
+}
+cuaBiMat($('gauNgu'), 3, function () {
+  var g = $('gauNgu'); g.classList.add('thuc'); g.querySelector('img').src = 'gau/bear-idea.webp';
+  setTimeout(function () { moVai('admin'); g.classList.remove('thuc'); g.querySelector('img').src = 'gau/bear-sleepy.webp'; }, 650);
+});
+cuaBiMat($('saoCuoi'), 2, function () {
+  var s = $('saoCuoi'); s.classList.add('sang');
+  setTimeout(function () { moVai('bgh'); s.classList.remove('sang'); }, 550);
+});
 $('btnTai').onclick = function () { $('loading').classList.remove('hide'); $('khung').src = $('khung').src; };
 $('khung').onload = function () { $('loading').classList.add('hide'); };
 
 // mở lại vai lần trước (hoặc theo #gv / #hs / #tt trong link)
 var h = location.hash.replace('#', '');
 var vaiDau = h === 'gv' || h === 'hs' ? h : h === 'tt' ? '' : nho('vai');
+if (AN[vaiDau]) vaiDau = null;
 if (vaiDau !== null && vaiDau !== undefined) moVai(vaiDau);
 
 // mạng
 $('thuLai').onclick = function () {
   if (!navigator.onLine) return;
   $('offline').classList.add('hide');
-  var v = nho('vai'); if (v !== null) moVai(v);
+  var v = nho('vai'); if (v !== null && !AN[v]) moVai(v);
 };
 window.addEventListener('offline', function () { $('offline').classList.remove('hide'); });
 window.addEventListener('online', function () { $('offline').classList.add('hide'); });
